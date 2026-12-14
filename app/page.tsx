@@ -97,70 +97,106 @@ export default function Home() {
   }
 
   return (
-    <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>
+    <main style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(32px, 6vw, 64px) clamp(16px, 5vw, 24px)', minHeight: '100dvh' }}>
+
+      {/* ヘッダー */}
       <header style={{ marginBottom: 48 }}>
-        <h1 style={{ fontSize: 40, fontWeight: 900, color: '#a855f7', letterSpacing: '-1px', margin: 0 }}>
-          NIYARI
-        </h1>
-        <p style={{ color: '#444', fontSize: 14, marginTop: 6 }}>法律の矛盾と抜け穴を暴く</p>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 6 }}>
+          <h1 style={{
+            fontSize: 'clamp(26px, 7vw, 36px)',
+            fontWeight: 900,
+            color: '#ececec',
+            letterSpacing: '0.12em',
+          }}>
+            NIYARI
+          </h1>
+          <span style={{
+            fontSize: 11,
+            color: '#a855f7',
+            letterSpacing: '0.15em',
+            fontWeight: 600,
+            textTransform: 'uppercase',
+            border: '1px solid rgba(168,85,247,0.3)',
+            padding: '2px 8px',
+            borderRadius: 4,
+          }}>
+            Beta
+          </span>
+        </div>
+        <p style={{ color: '#555', fontSize: 13, letterSpacing: '0.05em' }}>
+          法律の矛盾・抜け穴・条例差異をAIで暴く
+        </p>
       </header>
 
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <SearchBar
-          onSearch={handleSearch}
-          loading={loading !== 'idle'}
-        />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
 
+        <p style={{ fontSize: 'clamp(12px, 2.8vw, 13px)', color: '#555', lineHeight: 2, borderLeft: '2px solid #222', paddingLeft: 14 }}>
+          日本の法律・条文を入力またはピックアップから選ぶと、AIがその法律の<span style={{ color: '#a855f7' }}>矛盾・抜け穴・条例差異</span>を分析します。<br />
+          法律の「ニヤリとする穴」を発見するツールです。
+        </p>
+
+        <SearchBar onSearch={handleSearch} loading={loading !== 'idle'} />
+
+        {/* ピックアップ */}
         {loading === 'init' && <LoadingSpinner label="法律を読み込み中..." />}
 
         {loading === 'fetching' && <LoadingSpinner label="法令を取得中..." />}
 
         {suggestions.length > 0 && !selectedLaw && loading === 'idle' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <p style={{ color: '#444', fontSize: 12, margin: 0 }}>今日のピックアップ — クリックして選択</p>
-            {suggestions.map((law, i) => (
-              <button
-                key={i}
-                onClick={() => handleSuggestionSelect(law)}
-                style={{
-                  background: '#111',
-                  border: '1px solid #1f1f1f',
-                  borderRadius: 10,
-                  padding: '16px 20px',
-                  color: '#f0f0f0',
-                  fontSize: 14,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 4,
-                }}
-              >
-                <span style={{ color: '#a855f7', fontWeight: 700, fontSize: 13 }}>
-                  {law.lawName} {law.article.num}
-                </span>
-                <span style={{ color: '#888', fontSize: 12 }}>
-                  {law.article.title} — {law.article.text.slice(0, 60)}…
-                </span>
-              </button>
-            ))}
+          <div>
+            <p style={{ fontSize: 11, color: '#444', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 12 }}>
+              Today&apos;s Pick
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {suggestions.map((law, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleSuggestionSelect(law)}
+                  style={{
+                    background: '#0f0f0f',
+                    border: '1px solid #1e1e1e',
+                    borderRadius: 10,
+                    padding: '16px 18px',
+                    color: '#ececec',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    transition: 'border-color 0.2s',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 6,
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(168,85,247,0.4)')}
+                  onMouseLeave={e => (e.currentTarget.style.borderColor = '#1e1e1e')}
+                >
+                  <span style={{ fontSize: 'clamp(12px, 3vw, 13px)', color: '#a855f7', fontWeight: 700, letterSpacing: '0.02em' }}>
+                    {law.lawName} {law.article.num}
+                  </span>
+                  <span style={{ fontSize: 'clamp(11px, 2.5vw, 12px)', color: '#555', lineHeight: 1.6 }}>
+                    {law.article.title} — {law.article.text.slice(0, 55)}…
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
+        {/* 条文リスト（検索結果） */}
         {articles.length > 1 && selectedLaw && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <p style={{ color: '#666', fontSize: 12 }}>{articles.length}件の条文が見つかりました：</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 200, overflowY: 'auto' }}>
+          <div>
+            <p style={{ fontSize: 11, color: '#444', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>
+              {articles.length} articles found
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 220, overflowY: 'auto' }}>
               {articles.map((a, i) => (
                 <button
                   key={i}
                   onClick={() => handleArticleSelect(a)}
                   style={{
-                    background: selectedLaw.article.num === a.num ? '#1f1f1f' : 'transparent',
-                    border: '1px solid #1f1f1f',
-                    borderRadius: 6,
-                    padding: '8px 12px',
-                    color: '#f0f0f0',
+                    background: selectedLaw.article.num === a.num ? 'rgba(168,85,247,0.08)' : 'transparent',
+                    border: `1px solid ${selectedLaw.article.num === a.num ? 'rgba(168,85,247,0.3)' : '#1a1a1a'}`,
+                    borderRadius: 7,
+                    padding: '10px 14px',
+                    color: selectedLaw.article.num === a.num ? '#d8b4fe' : '#777',
                     fontSize: 13,
                     cursor: 'pointer',
                     textAlign: 'left',
@@ -174,23 +210,27 @@ export default function Home() {
         )}
 
         {selectedLaw && loading !== 'fetching' && (
-          <LawCard
-            law={selectedLaw}
-            onAnalyze={handleAnalyze}
-            loading={loading === 'analyzing'}
-          />
+          <LawCard law={selectedLaw} onAnalyze={handleAnalyze} loading={loading === 'analyzing'} />
         )}
 
-        {loading === 'analyzing' && <LoadingSpinner label="AIが分析中..." />}
+        {loading === 'analyzing' && <LoadingSpinner label="分析中..." />}
 
         {error && (
-          <p style={{ color: '#ff4444', fontSize: 14, background: '#1a0000', border: '1px solid #330000', borderRadius: 8, padding: '12px 16px' }}>
+          <div style={{
+            color: '#f87171',
+            fontSize: 13,
+            background: 'rgba(248,113,113,0.05)',
+            border: '1px solid rgba(248,113,113,0.15)',
+            borderRadius: 8,
+            padding: '12px 16px',
+          }}>
             {error}
-          </p>
+          </div>
         )}
 
         {analysisResult && <AnalysisResultView result={analysisResult} />}
-      </section>
+
+      </div>
     </main>
   )
 }

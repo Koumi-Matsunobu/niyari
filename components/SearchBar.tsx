@@ -20,27 +20,30 @@ export default function SearchBar({ onSearch, loading }: Props) {
         disabled={loading}
         style={{
           flex: 1,
-          background: '#111',
-          border: '1px solid #1f1f1f',
+          background: '#0f0f0f',
+          border: '1px solid #222',
           borderRadius: 8,
-          padding: '12px 16px',
-          color: '#f0f0f0',
-          fontSize: 15,
-          outline: 'none',
+          padding: '13px 16px',
+          color: '#ececec',
+          fontSize: 14,
+          transition: 'border-color 0.2s',
         }}
       />
       <button
         onClick={() => input.trim() && onSearch(input.trim())}
         disabled={loading || !input.trim()}
         style={{
-          background: '#1f1f1f',
-          color: '#f0f0f0',
-          border: 'none',
+          background: input.trim() && !loading ? '#a855f7' : '#161616',
+          color: input.trim() && !loading ? '#fff' : '#444',
+          border: '1px solid transparent',
           borderRadius: 8,
-          padding: '12px 20px',
-          fontSize: 14,
+          padding: '13px 20px',
+          fontSize: 13,
           fontWeight: 700,
-          cursor: 'pointer',
+          cursor: input.trim() && !loading ? 'pointer' : 'default',
+          transition: 'background 0.2s',
+          letterSpacing: '0.05em',
+          whiteSpace: 'nowrap',
         }}
       >
         検索

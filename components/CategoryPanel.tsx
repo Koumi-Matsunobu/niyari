@@ -9,17 +9,30 @@ type Props = {
 export default function CategoryPanel({ title, body, color }: Props) {
   return (
     <div style={{
-      background: '#111',
-      border: '1px solid #1f1f1f',
-      borderLeft: `3px solid ${color}`,
-      borderRadius: 8,
-      padding: '16px 20px',
+      background: '#0f0f0f',
+      border: '1px solid #1a1a1a',
+      borderLeft: `2px solid ${color}`,
+      borderRadius: '0 8px 8px 0',
+      padding: '16px 18px',
       display: 'flex',
       flexDirection: 'column',
       gap: 8,
     }}>
-      <p style={{ fontWeight: 700, color: '#f0f0f0', fontSize: 14, margin: 0 }}>{title}</p>
-      <p style={{ color: '#aaa', fontSize: 13, lineHeight: 1.7, margin: 0 }}>{body}</p>
+      <p style={{
+        fontWeight: 700,
+        color: '#d4d4d4',
+        fontSize: 'clamp(12px, 3vw, 13px)',
+        lineHeight: 1.5,
+      }}>
+        {title}
+      </p>
+      <p style={{
+        color: '#666',
+        fontSize: 'clamp(11px, 2.5vw, 12px)',
+        lineHeight: 1.8,
+      }}>
+        {body}
+      </p>
     </div>
   )
 }
